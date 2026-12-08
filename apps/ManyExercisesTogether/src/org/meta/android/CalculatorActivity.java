@@ -76,6 +76,8 @@ public class CalculatorActivity extends Activity {
     			case R.id.button_div:
     				result=d_a/d_b;
     				break;
+    			default:
+    				throw new IllegalStateException("unknown operation "+current_op);
     		}
     		text_result.setText(new Double(result).toString());
     	}
