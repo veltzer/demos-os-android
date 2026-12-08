@@ -81,7 +81,7 @@ public class CalculatorActivity extends Activity {
     		}
     		text_result.setText(new Double(result).toString());
     	}
-    	catch(RuntimeException e) {
+    	catch(NumberFormatException | IllegalStateException e) {
     		// don't do anything...
     	}
     }
