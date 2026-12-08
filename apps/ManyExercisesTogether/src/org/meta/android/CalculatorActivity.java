@@ -14,16 +14,16 @@ import android.widget.EditText;
 import android.widget.ToggleButton;
 
 public class CalculatorActivity extends Activity {
-	private int current_op;
+	private int currentOp;
 	/** Called when the activity is first created. */
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.calculator);
-        current_op=R.id.button_plus;
+        currentOp=R.id.button_plus;
         
-    	EditText text_a=(EditText)findViewById(R.id.text_a);
-    	EditText text_b=(EditText)findViewById(R.id.text_b);
+    	EditText textA=(EditText)findViewById(R.id.text_a);
+    	EditText textB=(EditText)findViewById(R.id.text_b);
     	TextWatcher tw=new TextWatcher() {
 		public void afterTextChanged(Editable s) {
 		}
@@ -35,19 +35,19 @@ public class CalculatorActivity extends Activity {
 			CalculatorActivity.this.calc();
 		}
 	};
-	text_a.addTextChangedListener(tw);
-	text_b.addTextChangedListener(tw);
+	textA.addTextChangedListener(tw);
+	textB.addTextChangedListener(tw);
     }
     public void onTextClick(View v) {
     	Log.d("calculator","text clicked");
     	onEqualsClick(v);
     }
     public void onToggleClick(View v) {
-    	Log.d("calculator","v.id is "+v.getId()+", and current_op is "+current_op);
-    	ToggleButton b=(ToggleButton)findViewById(current_op);
+    	Log.d("calculator","v.id is "+v.getId()+", and currentOp is "+currentOp);
+    	ToggleButton b=(ToggleButton)findViewById(currentOp);
     	b.setChecked(false);
-    	current_op=v.getId();
-    	b=(ToggleButton)findViewById(current_op);
+    	currentOp=v.getId();
+    	b=(ToggleButton)findViewById(currentOp);
     	b.setChecked(true);
     	calc();
     }
@@ -56,30 +56,30 @@ public class CalculatorActivity extends Activity {
     }
     public void calc() {
     	Log.d("calculator","equals pressed");
-    	EditText text_a=(EditText)findViewById(R.id.text_a);
-    	EditText text_b=(EditText)findViewById(R.id.text_b);
-    	EditText text_result=(EditText)findViewById(R.id.text_result);
+    	EditText textA=(EditText)findViewById(R.id.text_a);
+    	EditText textB=(EditText)findViewById(R.id.text_b);
+    	EditText textResult=(EditText)findViewById(R.id.text_result);
     	try {
-    		double d_a=Double.parseDouble(text_a.getText().toString());
-    		double d_b=Double.parseDouble(text_b.getText().toString());    	
+    		double valueA=Double.parseDouble(textA.getText().toString());
+    		double valueB=Double.parseDouble(textB.getText().toString());    	
     		double result=0;
-    		switch(current_op) {
+    		switch(currentOp) {
     			case R.id.button_plus:
-    				result=d_a+d_b;
+    				result=valueA+valueB;
     				break;
     			case R.id.button_min:
-    				result=d_a-d_b;
+    				result=valueA-valueB;
     				break;
     			case R.id.button_mul:
-    				result=d_a*d_b;
+    				result=valueA*valueB;
     				break;
     			case R.id.button_div:
-    				result=d_a/d_b;
+    				result=valueA/valueB;
     				break;
     			default:
-    				throw new IllegalStateException("unknown operation "+current_op);
+    				throw new IllegalStateException("unknown operation "+currentOp);
     		}
-    		text_result.setText(new Double(result).toString());
+    		textResult.setText(new Double(result).toString());
     	}
     	catch(NumberFormatException | IllegalStateException e) {
     		// don't do anything...

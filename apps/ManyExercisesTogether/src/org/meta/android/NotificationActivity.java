@@ -18,7 +18,7 @@ public class NotificationActivity extends Activity {
         setContentView(R.layout.notification);
     }
     
-    public void OnSendNotification(View v) {
+    public void onSendNotification(View v) {
     		/*
     		NotificationManager nm=(NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE);
     		int icon=R.drawable.icon;
@@ -37,7 +37,7 @@ public class NotificationActivity extends Activity {
     		nm.notify(1,notification);
     		*/
     }
-    public void OnCancelNotification(View v) {
+    public void onCancelNotification(View v) {
     	NotificationManager nm=(NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE);
     	nm.cancel(1);
     }

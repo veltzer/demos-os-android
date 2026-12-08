@@ -9,12 +9,12 @@
 		android:layout_width="fill_parent"
 		android:layout_height="wrap_content"
 		android:text="Send notification"
-		android:onClick="OnSendNotification"
+		android:onClick="onSendNotification"
 		/>
   <Button
 		android:layout_width="fill_parent"
 		android:layout_height="wrap_content"
 		android:text="Cancel notification"
-		android:onClick="OnCancelNotification"
+		android:onClick="onCancelNotification"
 		/>
 </LinearLayout>

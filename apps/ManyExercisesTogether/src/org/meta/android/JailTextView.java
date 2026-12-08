@@ -25,13 +25,13 @@ public class JailTextView extends TextView {
 	protected void onDraw(Canvas canvas) {
 		//canvas.getMatrix().invert(canvas.getMatrix());
 		super.onDraw(canvas);
-		final int num_of_bars=10;
-		int div=canvas.getWidth()/num_of_bars;
+		final int numOfBars=10;
+		int div=canvas.getWidth()/numOfBars;
 		Paint paint=new Paint();
 		
 		paint.setColor(Color.RED);
 		paint.setStrokeWidth(6);
-		for(int i=0;i<num_of_bars;i++) {
+		for(int i=0;i<numOfBars;i++) {
 			int pos=i*div;
 			canvas.drawLine(pos, 0, pos, canvas.getHeight(), paint);
 		}
